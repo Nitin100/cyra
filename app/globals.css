@@ -1,0 +1,223 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 0, 0, 0;
+}
+
+/* Header styles */
+header {
+  transition: background-color 0.3s ease;
+}
+
+/* Ensure header stays above other content */
+header {
+  z-index: 50;
+}
+@media screen  and (max-width: 400px) {
+  .smallScreens{
+    padding-inline: 5px !important;
+  }
+  .smallScreenM{
+    margin-top: 10px !important;
+    margin-bottom: 5px;
+  }
+  .smallScreens h1 span:nth-of-type(1){
+    font-size: 28px !important;
+  }
+  .smallScreens h1 span:nth-of-type(2){
+    font-size: 20px !important;
+  }
+  
+}
+@supports (-webkit-touch-callout: none) {
+  .star-container {
+    margin-bottom: 2rem !important; 
+  } 
+}
+
+
+/* Scrolled state */
+header.scrolled {
+  background-color: white;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+/* Mobile - always white background */
+@media (max-width: 767px) {
+  header {
+    background-color: white;
+  }
+  iframe{
+    height: 220px;
+  }
+}
+
+/* Ensure header stays above other content */
+header {
+  z-index: 50;
+}
+
+/* Your existing animations */
+@keyframes float {
+  0% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+  100% {
+    transform: translateY(0px);
+  }
+}
+
+@keyframes float-slow {
+  0% {
+    transform: translateY(0px) rotate(-6deg);
+  }
+  50% {
+    transform: translateY(-15px) rotate(-6deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(-6deg);
+  }
+}
+
+@keyframes float-delay {
+  0% {
+    transform: translateY(0px) rotate(6deg);
+  }
+  50% {
+    transform: translateY(-12px) rotate(6deg);
+  }
+  100% {
+    transform: translateY(0px) rotate(6deg);
+  }
+}
+
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+.animate-float-slow {
+  animation: float-slow 6s ease-in-out infinite;
+}
+
+.animate-float-delay {
+  animation: float-delay 5s ease-in-out infinite;
+  animation-delay: 1s;
+}
+
+/* Your existing button styles */
+.btn-outline:active,
+.btn-outline:focus {
+  background-color: transparent !important;
+  color: oklch(0.257 0.09 281.288) !important;
+  box-shadow: none !important;
+}
+.headerApplyNow {
+  border-radius: 2rem;
+  background: linear-gradient(
+    120deg,
+    #000000 20%,
+    #4d3b0a 40%,
+    #000000 60%
+  );  
+  background-size: 200% 200%;   /* make room for animation */
+  animation: moveBg 4s linear infinite;
+
+  height: 48px;
+  width: fit-content;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 20px;
+  letter-spacing: .21em;
+  text-align: center;
+  padding: 12px 20px;
+
+  box-shadow: 
+    0 0 2px 1px hsl(49, 88%, 66%), 
+    0 0 2px 1px hsla(49, 75%, 49%, 0.9); 
+  position: relative;
+  overflow: hidden;
+}
+
+@keyframes moveBg {
+  0% { background-position: 0% 50%; }
+  100% { background-position: 200% 50%; }
+}
+
+.headerApplyNow span {
+  background-image: linear-gradient(
+    135deg,
+    hsl(49, 76%, 24%) 0%,
+    hsl(48, 73%, 41%) 20%,
+    hsl(49, 79%, 56%) 50%,
+    hsl(48, 75%, 39%) 80%,
+    hsl(49, 74%, 26%) 100%
+  );
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;  
+}
+.goldenColor{
+  color: hsl(48.61deg 72.57% 42.44%);
+}
+.goldenBorder{
+  border-color: hsl(49, 70%, 47%);;
+}
+.react-tel-input .country-list {
+  background: #0f0f0f !important;
+  border-radius: 0.75rem !important;
+  border: 1px solid rgba(255, 215, 0, 0.3) !important;
+}
+.react-tel-input .country-list .country {
+  color: #f5f5f5 !important;
+  padding: 8px 12px !important;
+}
+.react-tel-input .country-list .country:hover {
+  background-color: rgba(255, 215, 0, 0.1) !important;
+}
+.react-tel-input .country-list .highlight {
+  background-color: rgba(255, 215, 0, 0.2) !important;
+}
+
+.react-tel-input .flag-dropdown,
+.react-tel-input .selected-flag {
+  background: transparent !important;
+  border: none !important;
+}
+.react-tel-input .selected-flag {
+  width: 60px !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  padding: 0 12px !important;
+}
+.react-tel-input .selected-flag .flag {
+  margin-right: 8px;
+}
+.react-tel-input .selected-flag .arrow {
+  margin-left: 4px;
+}
+
+.react-tel-input .form-control {
+  height: 48px !important;
+  padding-left: 50px !important;
+  background: rgba(255, 255, 255, 0.05) !important;
+  border: 1px solid rgba(255, 255, 255, 0.1) !important;
+  border-radius: 0.75rem !important;
+  color: #fff !important;
+  transition: all 0.3s ease;
+}
+
+.react-tel-input .form-control:focus {
+  border-color: #fed222 !important;
+  outline: none !important;
+  border-width: 2px !important;
+}
+
+
+
+
